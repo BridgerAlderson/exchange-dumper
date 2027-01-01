@@ -1,4 +1,4 @@
-# ExDumper v2
+# Exchange Dumper
 
 **Exchange Server attack-surface framework for red team operations.**
 
