@@ -1,0 +1,58 @@
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.so
+.Python
+
+# --- Virtual environments -------------------------------------------------
+.venv/
+venv/
+env/
+.venv-lint/
+.venv-pkg/
+
+# --- Test / lint / coverage ----------------------------------------------
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.log
+
+# --- Editors / OS ---------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Secrets and key material (never commit) ------------------------------
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.kdbx
+
+# --- Engagement artifacts -------------------------------------------------
+/results/
+/ExDump_*/
+/loot/
+/evidence/
+/state.json
+*.pcap
+*.pcapng
+/captures/
+
+# --- Research material (cloned tools, specs, HTML dumps) ------------------
+/.research/

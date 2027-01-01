@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exdumper"
+version = "2.0.0"
+description = "Exchange Server attack-surface framework for red team operations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "BridgerAlderson" }]
+keywords = ["exchange", "red-team", "offensive-security", "proxyLogon", "ews"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "requests>=2.31",
+    "urllib3>=2.0",
+    "cryptography>=41",
+    "dnspython>=2.4",
+    "rich>=13.0",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+relay = ["impacket>=0.12"]
+kerberos = ["pyspnego[kerberos]>=0.9"]
+fastxml = ["lxml>=5.0"]
+dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/BridgerAlderson/exchange-dumper"
+Repository = "https://github.com/BridgerAlderson/exchange-dumper"
+Issues = "https://github.com/BridgerAlderson/exchange-dumper/issues"
+
+[project.scripts]
+exdumper = "exdumper.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["exdumper*"]
+
+[tool.setuptools.package-data]
+exdumper = ["data/*.json", "data/shells/*.aspx", "py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+exclude = [".venv-lint", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E9", "F", "I"]
+ignore = ["E501"]
+
+[tool.coverage.run]
+source = ["exdumper"]
+omit = ["exdumper/__main__.py"]
+
+[tool.coverage.report]
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]
