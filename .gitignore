@@ -9,11 +9,11 @@ dist/
 .Python
 
 # --- Virtual environments -------------------------------------------------
-.venv/
+.venv*/
 venv/
 env/
-.venv-lint/
-.venv-pkg/
+.uv-cache/
+.uv-python/
 
 # --- Test / lint / coverage ----------------------------------------------
 .pytest_cache/

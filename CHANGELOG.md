@@ -49,6 +49,11 @@ per engagement with the checklist in `docs/LAB-VALIDATION.md`.
   were supplied; the cap is now tracked per user.
 - `ps` now accepts `-Name:Value` arguments (including `-Confirm:$false`).
 - ProxyShell retries transient 500s from the PowerShell proxy.
+- The SMTP test fixture used `_handle`/`_stop`, which collide with
+  `threading.Thread` internals in Python 3.13; only that matrix leg failed.
+  Renamed to `_serve_connection`/`_closing`.
+- The README/CLI ASCII banner was malformed; replaced with a proper
+  slant-figlet rendering.
 - POST requests are no longer replayed on HTTP 5xx (GET/HEAD/OPTIONS still
   retry); replaying a SOAP/PSRP POST could duplicate side effects.
 - Batch EWS responses now surface the first failing `ResponseCode` (previously

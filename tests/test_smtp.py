@@ -30,22 +30,22 @@ class FakeSmtpServer(threading.Thread):
         self.port = self.sock.getsockname()[1]
         self.messages: list[str] = []
         self.auth_attempts: list[str] = []
-        self._stop = False
+        self._closing = False
 
     def run(self) -> None:
-        while not self._stop:
+        while not self._closing:
             try:
                 conn, _ = self.sock.accept()
             except OSError:
                 return
-            threading.Thread(target=self._handle, args=(conn,), daemon=True).start()
+            threading.Thread(target=self._serve_connection, args=(conn,), daemon=True).start()
 
     def stop(self) -> None:
-        self._stop = True
+        self._closing = True
         self.sock.close()
 
     # -- protocol --------------------------------------------------------
-    def _handle(self, conn: socket.socket) -> None:
+    def _serve_connection(self, conn: socket.socket) -> None:
         stream = conn.makefile("rb")
         conn.sendall(b"220 mail.test ESMTP ready\r\n")
         recipients: list[str] = []
